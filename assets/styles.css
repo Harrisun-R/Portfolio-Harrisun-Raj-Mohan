@@ -1,0 +1,156 @@
+/* Version 5, "One backlog". Colours from good tailoring: camel overcoat,
+   midnight suit, oxblood shoes, white shirt. The slips themselves are drawn
+   in app.js; its colour table must match these four. */
+:root {
+  --camel: #CDB08A;
+  --mid: #172033;
+  --ox: #6E1A28;
+  --shirt: #F8F6F1;
+  --gut: max(5vw, 18px);
+  --nav: 60px;
+  --display: "Funnel Display", "Helvetica Neue", Arial, sans-serif;
+  --text: "Funnel Sans", "Helvetica Neue", Arial, sans-serif;
+  --out: cubic-bezier(.2, .8, .2, 1);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html.still { scroll-behavior: auto; }
+html.locked { overflow: hidden; }
+body { margin: 0; background: var(--camel); color: var(--mid); font: 400 1.0625rem/1.5 var(--text); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2 { font: 600 clamp(2rem, min(4.7vw, 8.6vh), 4.6rem)/1.02 var(--display); letter-spacing: -.03em; text-wrap: balance; }
+h3, h4 { font-size: 1.1rem; font-weight: 700; line-height: 1.25; }
+a { color: inherit; text-underline-offset: 4px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 12px; top: -80px; z-index: 40; padding: 12px 16px; background: var(--mid); color: var(--shirt); }
+.skip:focus { top: 10px; }
+.noscript { position: relative; padding: 24px var(--gut); }
+
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 2px solid var(--mid); background: var(--mid); color: var(--shirt); font-weight: 600; line-height: 1.1; text-decoration: none; transition: background .16s, color .16s, translate .2s var(--out); }
+.btn:hover { translate: 0 -3px; }
+.btn:active { translate: 0 0; }
+.btn--line { background: none; color: inherit; border-color: currentColor; }
+.on-dark .btn { background: var(--shirt); color: var(--mid); border-color: var(--shirt); }
+.btn[hidden] { display: none; }
+
+/* Nav takes the colour of whichever scene is behind it */
+.nav { position: fixed; z-index: 20; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--nav); padding: 0 var(--gut); }
+.nav a { text-decoration: none; }
+.nav__name { font-weight: 700; white-space: nowrap; }
+.nav nav { display: flex; gap: 24px; }
+.nav nav > * { padding: 12px 0; border: 0; background: none; white-space: nowrap; }
+.nav nav > *:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+@media (max-width: 720px) { .nav .wide { display: none; } .nav nav { gap: 16px; } }
+
+/* The film: one canvas pinned behind every scene */
+main { position: relative; }
+#film { position: sticky; top: 0; display: block; width: 100%; height: 100vh; height: 100lvh; margin-bottom: -100vh; margin-bottom: -100lvh; }
+.scene { position: relative; height: 200vh; height: 200svh; }
+.scene--last { height: 100vh; height: 100svh; }
+.scene--flow { height: auto; padding: calc(var(--nav) + 5vh) var(--gut) 100vh; }
+.on-dark { color: var(--shirt); }
+.pin { position: sticky; top: 0; height: 100vh; height: 100svh; }
+.copy { will-change: opacity; }
+.pin .copy { position: absolute; left: var(--gut); top: 17%; width: min(37vw, 560px); }
+.copy > p { margin-top: 20px; max-width: 38ch; }
+.copy .acts { display: flex; flex-wrap: wrap; gap: 10px; max-width: none; margin-top: 28px; }
+.fig { display: block; margin-top: 26px; font: 600 clamp(1.7rem, 3vw, 2.7rem)/1.05 var(--display); letter-spacing: -.02em; }
+.fig s { display: block; font: 500 1.05rem/1.4 var(--text); letter-spacing: 0; }
+.fine { font-size: .95rem; }
+.fine a { margin-right: 22px; display: inline-block; padding: 8px 0; }
+.cost { font-weight: 600; min-height: 4.5em; }
+blockquote { font: 600 clamp(1.7rem, min(3.5vw, 6.4vh), 3.3rem)/1.08 var(--display); letter-spacing: -.025em; text-wrap: balance; }
+figcaption { margin-top: 20px; }
+
+/* Things that sit on top of the slips; app.js places them */
+#hot button { position: absolute; border: 0; background: none; padding: 0; }
+#hot button:hover { outline: 2px solid var(--shirt); }
+.cut { position: absolute; }
+.cut input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 48px; margin: 0; background: none; cursor: grab; }
+.cut input::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 44px; border: 0; background: var(--shirt); }
+.cut input::-moz-range-thumb { width: 44px; height: 44px; border: 0; border-radius: 0; background: var(--shirt); }
+.cut input:focus-visible { outline: none; }
+.cut input:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--camel); outline-offset: 3px; }
+.cut input:focus-visible::-moz-range-thumb { outline: 3px solid var(--camel); outline-offset: 3px; }
+.blank { position: absolute; display: flex; align-items: flex-end; padding: 10px; background: var(--ox); color: var(--shirt); font: 600 clamp(.95rem, 1.7vw, 1.5rem)/1.05 var(--display); text-decoration: none; rotate: 6deg; transition: rotate .4s var(--out), scale .4s var(--out); }
+.blank:hover { rotate: 0deg; scale: 1.08; }
+.copyright { position: absolute; left: var(--gut); bottom: 18px; font-size: .9rem; }
+
+/* The other projects: slips assemble into these cards */
+.copy--wide { max-width: 1440px; margin-inline: auto; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 16px; margin-top: 40px; }
+.card { position: relative; display: flex; flex-direction: column; min-height: 210px; padding: 20px; text-decoration: none; transition: translate .3s var(--out), rotate .3s var(--out); }
+.card::before { content: ""; position: absolute; inset: 0; background: var(--shirt); opacity: var(--in, 1); transition: background .2s; }
+.card > * { position: relative; }
+.card h3 { font: 600 1.35rem/1.1 var(--display); letter-spacing: -.02em; }
+.card p { margin-top: 8px; font-size: 1rem; line-height: 1.4; }
+.card span { margin-top: auto; padding-top: 14px; font-weight: 700; }
+.card:hover { translate: 0 -6px; rotate: -.8deg; }
+.card:hover::before { background: #FFF; }
+
+@media (max-width: 860px) {
+  .pin .copy { top: calc(var(--nav) + 8px); width: auto; right: var(--gut); }
+  h1, h2 { font-size: clamp(1.85rem, 8.2vw, 2.9rem); }
+  .copy > p { margin-top: 10px; line-height: 1.4; }
+  .copy .acts { margin-top: 14px; }
+  .btn { min-height: 44px; padding: 0 14px; font-size: .98rem; }
+  .fig { margin-top: 10px; font-size: 1.6rem; }
+  .fig s { display: inline; margin-right: 10px; font-size: 1rem; }
+  .cost { min-height: 0; }
+  blockquote { font-size: clamp(1.4rem, 6.2vw, 2.1rem); }
+  figcaption { margin-top: 12px; }
+  .cards { margin-top: 24px; }
+  .card { min-height: 170px; }
+}
+
+@media (max-height: 500px) and (min-width: 861px) {
+  .pin .copy { top: 64px; }
+  .copy > p { margin-top: 10px; line-height: 1.35; }
+  .copy .acts, .fig { margin-top: 12px; }
+  .copyright { display: none; }
+}
+
+/* Case study: the slip lifts off, grows and turns over */
+dialog { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: var(--mid); overflow: hidden; perspective: 2400px; }
+dialog::backdrop { background: rgba(12, 16, 28, .66); animation: fade .4s; }
+dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
+@keyframes fade { from { opacity: 0; } }
+.slip { position: absolute; inset: 3vh max(0px, calc((100% - 1120px) / 2)) 0; transform-style: preserve-3d; }
+.slip.flat { transform-style: flat; }
+.slip__front, .slip__back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.slip__front { display: flex; flex-direction: column; justify-content: space-between; padding: 6%; background: var(--shirt); transform: rotateY(180deg); font: 600 clamp(3rem, 9vw, 8rem)/.95 var(--display); letter-spacing: -.04em; }
+.slip__front small { font: 600 1.6rem/1.2 var(--text); letter-spacing: 0; }
+.slip.flat .slip__front { display: none; }
+.slip__back { display: flex; flex-direction: column; background: var(--shirt); }
+.slip__bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 clamp(18px, 5vw, 64px); background: var(--camel); }
+.slip__bar > div { white-space: nowrap; }
+.slip__bar button { min-height: 54px; margin-left: 20px; padding: 0; border: 0; background: none; font-weight: 700; }
+.slip__bar button:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.slip__bar button[hidden] { display: none; }
+.slip__body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: clamp(28px, 5vw, 64px) clamp(18px, 5vw, 64px) 90px; outline: none; }
+.lead { max-width: 56ch; margin-top: 20px; font-size: clamp(1.1rem, 1.7vw, 1.3rem); line-height: 1.45; }
+.ba { display: grid; grid-template-columns: 1fr 1.4fr; margin-top: 40px; }
+.ba div { padding: 20px clamp(16px, 2.4vw, 30px) 24px; background: #E6DCCB; }
+.ba div + div { background: var(--mid); color: var(--shirt); }
+.ba b { display: block; margin-top: 6px; font: 600 clamp(1.5rem, 4.2vw, 3.2rem)/1.02 var(--display); letter-spacing: -.03em; }
+.part { display: grid; gap: 8px 40px; margin-top: 28px; padding-top: 16px; border-top: 2px solid var(--mid); }
+.part li { position: relative; padding-left: 22px; }
+.part li + li { margin-top: 8px; }
+.part ul li::before { content: ""; position: absolute; left: 0; top: .42em; width: 8px; height: 11px; background: var(--ox); }
+.part ol { counter-reset: n; }
+.part ol li { counter-increment: n; padding-left: 30px; }
+.part ol li::before { content: counter(n); position: absolute; left: 0; font-weight: 700; color: var(--ox); }
+.part small, .part time { display: block; font-size: .95rem; font-weight: 400; color: #4C5468; }
+.part .role + .role { margin-top: 32px; }
+.part .role ul { margin-top: 10px; }
+.part .grp { margin-top: 16px; font-weight: 700; }
+.part p + p { margin-top: 14px; }
+.after { margin-top: 32px; }
+@media (min-width: 760px) { .part { grid-template-columns: 220px 1fr; } }
+@media (max-width: 480px) { .ba { grid-template-columns: 1fr; } }
+
+.still *, .still *::before, .still *::after, .still ::backdrop { animation-duration: .01ms !important; transition-duration: .01ms !important; }
